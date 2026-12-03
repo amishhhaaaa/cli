@@ -31,7 +31,8 @@ fn main() -> ExitCode {
     // Read here rather than through clap, so the value never appears in help.
     let token = std::env::var("PROOFLINE_TOKEN")
         .ok()
-        .filter(|value| !value.trim().is_empty())
+        .map(|value| value.trim().to_owned())
+        .filter(|value| !value.is_empty())
         .map(SecretString::from);
     let runtime = match tokio::runtime::Builder::new_current_thread()
         .enable_all()
